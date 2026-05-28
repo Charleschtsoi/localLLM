@@ -4,6 +4,15 @@ This project runs a **fully offline local LLM chat** app from a USB drive on Win
 
 It is designed for restricted environments (no internet, no local installs).
 
+## Quick Start (Windows)
+
+1. Put at least one `.gguf` model file in `models\`.
+2. Ensure portable Python exists under `WinPython\` (for example `WinPython\python-3.10.x.amd64\python.exe`).
+3. Install dependencies into that portable Python:
+   - `WinPython\python-3.10.x.amd64\python.exe -m pip install -r requirements.txt`
+4. Double-click `Start_AI.bat`.
+5. In chat, type your question (`clear` resets, `exit` quits).
+
 ## Project Structure
 
 ```text
