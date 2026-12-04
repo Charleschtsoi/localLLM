@@ -6,13 +6,18 @@ set "ROOT=%~dp0"
 set "EXIT_CODE=1"
 set "PYTHON_EXE="
 
+REM Isolate portable WinPython from host user site-packages and avoid writing .pyc files to USB.
+set "PYTHONNOUSERSITE=1"
+set "PYTHONDONTWRITEBYTECODE=1"
+set "PYTHONUTF8=1"
+
 pushd "%ROOT%" >nul 2>&1
 if errorlevel 1 (
     echo [ERROR] Unable to access project root: %ROOT%
     goto :fail
 )
 
-for /D %%D in ("%ROOT%WinPython\python-3.10*.amd64") do (
+for /D %%D in ("%ROOT%WinPython\python-3.*.amd64") do (
     if exist "%%~fD\python.exe" (
         set "PYTHON_EXE=%%~fD\python.exe"
         goto :python_found
@@ -38,7 +43,7 @@ if not exist "%ROOT%src\chat.py" (
 )
 
 echo Using Python: "%PYTHON_EXE%"
-"%PYTHON_EXE%" "%ROOT%src\chat.py"
+"%PYTHON_EXE%" "%ROOT%src\chat.py" %*
 set "EXIT_CODE=%ERRORLEVEL%"
 
 if not "%EXIT_CODE%"=="0" (
